@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170c35">
+<title>Happy Birthday Anurag Mamu!</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Arial,sans-serif;color:white;
+ background:radial-gradient(circle at top,#48215e,#100923 70%);
+ display:flex;justify-content:center;align-items:center;
+ padding:15px;
+}
+main{width:100%;max-width:750px}
+.top{
+ display:flex;justify-content:space-between;
+ font-size:12px;margin-bottom:12px;color:#e8d9ff
+}
+.track{height:8px;background:#ffffff25;border-radius:20px;overflow:hidden;margin-bottom:15px}
+.bar{height:100%;width:6.6%;background:linear-gradient(90deg,#ff5ca8,#ffd166,#65e6ff);transition:.4s}
+.panel{
+ display:none;text-align:center;min-height:440px;
+ padding:30px 20px;border-radius:25px;
+ background:#ffffff12;border:1px solid #ffffff30;
+ box-shadow:0 15px 60px #0007;
+}
+.panel.active{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;animation:appear .4s}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+h1{color:#ffd166;font-size:clamp(32px,7vw,50px);margin:5px}
+h2{font-size:clamp(23px,5vw,32px);margin:5px}
+p{line-height:1.6;color:#e8ddf6;margin:4px}
+.emoji{font-size:75px}
+.btn{
+ border:0;border-radius:30px;padding:13px 23px;
+ background:linear-gradient(100deg,#ff5ca8,#ffad66);
+ color:#260d2b;font-weight:bold;font-size:15px;
+ cursor:pointer;margin:5px;
+}
+.choice{
+ background:#ffffff18;color:white;
+ border:1px solid #ffffff40;border-radius:13px;
+ padding:12px;margin:4px;cursor:pointer;
+}
+.choices{display:flex;flex-wrap:wrap;justify-content:center}
+.balloons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.balloon{font-size:43px;background:none;border:0;cursor:pointer}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.gallery img{width:100%;height:190px;object-fit:cover;border-radius:13px}
+.terminal{
+ background:#080d17;color:#8cffc8;
+ padding:18px;border-radius:12px;text-align:left;
+ font-family:monospace;line-height:1.8;width:100%;
+}
+.cake{font-size:85px;background:none;border:0;cursor:pointer}
+input{padding:12px;border-radius:10px;border:0;width:90%;max-width:300px;text-align:center}
+footer{text-align:center;font-size:12px;color:#b9a9d0;margin-top:15px}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="top">
+<span>🎉 ANURAG MAMU BIRTHDAY QUEST</span>
+<span id="counter">STEP 1 / 15</span>
+</div>
+
+<div class="track"><div class="bar" id="bar"></div></div>
+
+<!-- STEP 1 -->
+<section class="panel active">
+<div class="emoji">🎂✨</div>
+<h1>Happy Birthday,<br>Anurag Mamu!</h1>
+<p>Aaj normal birthday nahi...</p>
+<p>Aaj aapka officially over-engineered celebration launch hone wala hai!</p>
+<p>15 Steps. Unlimited Masti. Zero Bugs (hopefully).</p>
+<button class="btn" onclick="next()">Start Celebration 🚀</button>
+</section>
+
+<!-- STEP 2 -->
+<section class="panel">
+<div class="emoji">🔐</div>
+<h2>Security Check</h2>
+<p>Who is the coolest Mamu?</p>
+<div class="choices">
+<button class="choice" onclick="security(true)">Anurag Mamu 😎</button>
+<button class="choice" onclick="security(false)">Wi-Fi Router 📶</button>
+<button class="choice" onclick="security(false)">My Homework 📚</button>
+</div>
+<p id="securityMsg"></p>
+</section>
+
+<!-- STEP 3 -->
+<section class="panel">
+<div class="emoji">🎈</div>
+<h2>Balloon Blast!</h2>
+<p>Saare 8 balloons pop karo!</p>
+<div class="balloons" id="balloons"></div>
+<p id="popcount">0 / 8 popped</p>
+</section>
+
+<!-- STEP 4 -->
+<section class="panel">
+<div class="emoji">😂</div>
+<h2>Mamu Funny Roast</h2>
+<p>Breaking News!</p>
+<p>Anurag Mamu ki age badh gayi hai...</p>
+<p>Lekin unka swag abhi bhi software update ka wait kar raha hai! 🤣</p>
+<p><b>Mamu.exe is running perfectly.</b></p>
+<p>Only the birthday counter is increasing!</p>
+<button class="btn" onclick="next()">Roast Accepted 😂</button>
+</section>
+
+<!-- STEP 5 -->
+<section class="panel">
+<div class="emoji">💻</div>
+<h2>Engineer Mode Activated</h2>
+<div class="terminal">
+&gt; scanning birthday.exe<br>
+&gt; checking happiness.dll<br>
+&gt; detecting awesomeness... 100%<br>
+&gt; warning: too much swag detected 😎<br>
+&gt; result: LEGENDARY MAMU
+</div>
+<button class="btn" onclick="next()">Deploy Happiness</button>
+</section>
+
+<!-- STEP 6 -->
+<section class="panel">
+<div class="emoji">🧠</div>
+<h2>Engineer Quiz</h2>
+<p>Software engineer ko sabse zyada kis cheez se darr lagta hai?</p>
+<div class="choices">
+<button class="choice" onclick="quiz(false)">Monday</button>
+<button class="choice" onclick="quiz(true)">Bug 🐛</button>
+<button class="choice" onclick="quiz(false)">Chai Khatam Hona</button>
+</div>
+<p id="quizMsg"></p>
+</section>
+
+<!-- STEP 7 -->
+<section class="panel">
+<div class="emoji">📸</div>
+<h2>Beautiful Memories</h2>
+<p>Four memories, one special celebration. 💜</p>
+<div class="gallery">
+<img src="memory1.jpg" alt="Memory 1">
+<img src="memory2.png" alt="Memory 2">
+<img src="memory3.jpg" alt="Memory 3">
+<img src="memory4.jpg" alt="Memory 4">
+</div>
+<button class="btn" onclick="next()">Memories Unlocked 💜</button>
+</section>
+
+<!-- STEP 8 -->
+<section class="panel">
+<div class="emoji">🎁</div>
+<h2>Mystery Gift</h2>
+<p>Gift box open karo. Isme duniya ki sabse valuable cheez hai...</p>
+<button class="btn" id="gift" onclick="openGift()">🎁 Open Gift</button>
+<p id="giftMsg"></p>
+<button class="btn" id="giftNext" hidden onclick="next()">Next Surprise ➜</button>
+</section>
+
+<!-- STEP 9 -->
+<section class="panel">
+<div class="emoji">☕</div>
+<h2>Chai Break</h2>
+<p>Important Engineer Rule:</p>
+<h2>Code compile ho ya na ho...</h2>
+<p>Chai break zaroori hai! ☕</p>
+<button class="btn" onclick="next()">Chai Pee Li. Continue!</button>
+</section>
+
+<!-- STEP 10 -->
+<section class="panel">
+<div class="emoji">🕺</div>
+<h2>Dance Break</h2>
+<p>Birthday dance mandatory hai!</p>
+<div class="emoji">🕺💃🕺</div>
+<p>Moves aapke, confidence unlimited!</p>
+<button class="btn" onclick="next()">Dance Complete 😂</button>
+</section>
+
+<!-- STEP 11 -->
+<section class="panel">
+<div class="emoji">🍰</div>
+<h2>Interactive Cake</h2>
+<p>Cake par tap karo!</p>
+<button class="cake" id="cake" onclick="cakeTap()">🎂</button>
+<p id="cakeMsg">Tap the cake!</p>
+<button class="btn" onclick="next()">Cake Shared!</button>
+</section>
+
+<!-- STEP 12 -->
+<section class="panel">
+<div class="emoji">🕯️</div>
+<h2>Make A Wish</h2>
+<p>Ek secret wish maango...</p>
+<p>Hum kisi ko nahi batayenge! ✨</p>
+<input placeholder="Type your wish (optional)">
+<button class="btn" onclick="next()">Wish Sent to Universe ✨</button>
+</section>
+
+<!-- STEP 13 -->
+<section class="panel">
+<div class="emoji">❤️</div>
+<h2>A Little Message</h2>
+<p>Anurag Mamu, aap family ke liye sirf ek relation nahi, balki khushi, support aur achchi memories ka hissa ho.</p>
+<p>Aapki life ka har naya year success, good health aur endless happiness lekar aaye.</p>
+<p>Hamesha aise hi haste rahiye aur apna swag banaye rakhiye! 💜</p>
+<button class="btn" onclick="next()">One More Surprise...</button>
+</section>
+
+<!-- STEP 14 -->
+<section class="panel">
+<div class="emoji">🏆</div>
+<h2>Best Mamu Award</h2>
+<h1>🏆 BEST MAMU<br>OF THE YEAR 🏆</h1>
+<p>Winner: ANURAG MAMU</p>
+<p>Official Jury ka decision hai!</p>
+<button class="btn" onclick="next()">Accept Award</button>
+</section>
+
+<!-- STEP 15 -->
+<section class="panel">
+<div class="emoji">🎆🎂🎉</div>
+<h1>Happy Birthday!</h1>
+<h2>Anurag Mamu ❤️</h2>
+<p>May your days be full of laughter, your dreams turn into reality, and your code always compile on the first try!</p>
+<h2>Aapke bhanje ki taraf se,<br>Atharv ❤️</h2>
+<button class="btn" onclick="restart()">Celebrate Again ↻</button>
+</section>
+
+<footer>Made with love, a little code & unlimited masti — Atharv</footer>
+</main>
+
+<script>
+let step=0;
+let popped=0;
+let audioCtx;
+
+function sound(freq=600,duration=.12,type="sine",volume=.05){
+ try{
+  audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  const o=audioCtx.createOscillator();
+  const g=audioCtx.createGain();
+  o.type=type;
+  o.frequency.value=freq;
+  g.gain.setValueAtTime(volume,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+  o.connect(g);g.connect(audioCtx.destination);
+  o.start();o.stop(audioCtx.currentTime+duration);
+ }catch(e){}
+}
+
+function transitionSound(){
+ sound(520,.08,"triangle");
+ setTimeout(()=>sound(780,.1,"triangle"),70);
+}
+
+function show(){
+ document.querySelectorAll(".panel").forEach((p,i)=>{
+  p.classList.toggle("active",i===step);
+ });
+ document.getElementById("counter").textContent=
+ "STEP "+(step+1)+" / 15";
+ document.getElementById("bar").style.width=
+ ((step+1)/15*100)+"%";
+ window.scrollTo({top:0,behavior:"smooth"});
+ transitionSound();
+}
+
+function next(){
+ if(step<14){step++;show();}
+}
+
+function restart(){
+ step=0;show();
+}
+
+function security(ok){
+ const m=document.getElementById("securityMsg");
+ if(ok){
+  m.textContent="Access Granted! Coolest Mamu Verified 😎";
+  setTimeout(next,800);
+ }else{
+  m.textContent="Access Denied! Try Again 😂";
+  sound(170,.2,"sawtooth");
+ }
+}
+
+function quiz(ok){
+ const m=document.getElementById("quizMsg");
+ if(ok){
+  m.textContent="Correct! Bug ka naam sunte hi engineer alert! 🐛";
+  setTimeout(next,900);
+ }else{
+  m.textContent="Wrong Answer! Try again 😂";
+  sound(180,.2,"square");
+ }
+}
+
+function makeBalloons(){
+ const box=document.getElementById("balloons");
+ for(let i=0;i<8;i++){
+  const b=document.createElement("button");
+  b.className="balloon";
+  b.textContent="🎈";
+  b.onclick=()=>{
+   if(b.disabled)return;
+   b.disabled=true;
+   b.textContent="✨";
+   popped++;
+   sound(100,.12,"sawtooth",.08);
+   setTimeout(()=>sound(65,.08,"square",.03),40);
+   document.getElementById("popcount").textContent=
+   popped+" / 8 popped";
+   if(popped===8){
+    document.getElementById("popcount").textContent=
+    "All popped! Celebration Unlocked 🎉";
+    setTimeout(next,1000);
+   }
+  };
+  box.appendChild(b);
+ }
+}
+
+function openGift(){
+ document.getElementById("giftMsg").textContent=
+ "🎉 Unlimited happiness, success & family love!";
+ document.getElementById("giftNext").hidden=false;
+ document.getElementById("gift").disabled=true;
+ sound(800,.2);
+}
+
+function cakeTap(){
+ document.getElementById("cake").textContent="🍰";
+ document.getElementById("cakeMsg").textContent=
+ "Cake slice unlocked! 😋";
+ sound(700,.12);
+}
+
+makeBalloons();
+</script>
+</body>
+</html>
